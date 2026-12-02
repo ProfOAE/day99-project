@@ -51,7 +51,7 @@ Deploy method: edited manifest + `kubectl apply`, not `kubectl set image`. Chose
 
 ## Teardown (reverse order, proven)
 
-1. `kubectl delete -f k8s/ingress.yaml` (deletes ALB) -> deployment + service 2. Route 53: delete Alias + validation CNAME, then hosted zone 3. ACM: delete cert 4. Terraform destroy: addons (4) -> eks (35) -> vpc (19) -> ecr-oidc (4) 5. ECR: delete images first (incl. untagged), then repo 6. Sweep: `~/end-of-lab.sh` -> ALL CLEAR
+1. `kubectl delete -f k8s/ingress.yaml` (deletes ALB) -> deployment + service 2. Route 53: delete Alias + validation CNAME, then hosted zone 3. ACM: delete cert 4. ECR: delete images first (incl. untagged) 5. Terraform destroy: addons (4) -> eks (35) -> vpc (19) -> ecr-oidc (4) 6. Sweep: `~/end-of-lab.sh` -> ALL CLEAR
 
 ## What I'd improve next
 
@@ -63,6 +63,8 @@ Deploy method: edited manifest + `kubectl apply`, not `kubectl set image`. Chose
 - `.gitignore` ignores `*.tfstate`, `*.tfvars`, `.terraform/`, `tfplan`, `tf-pinned-plan`, `tf-destroy-plan*`, local `*.json` - local state can contain sensitive details. Checked with `git status --short`.
 
 ## Screenshots
+
+Screenshots are sent directly to tutor, not committed to Git.
 
 - `day99-pipeline-pinned-green.png` - GitHub `day99-deploy #7` green, commit `a46c307`
 - `day99-deploy-wide.png` - `kubectl get deploy -o wide` showing image `a46c307...`, `2/2` READY
