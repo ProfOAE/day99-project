@@ -1,5 +1,18 @@
-.terraform/
+# Terraform - local state can contain sensitive details, never commit
 *.tfstate
 *.tfstate.backup
-tfplan
+*.tfvars
+.terraform/
 .terraform.lock.hcl
+tf-pinned-plan
+tf-destroy-plan*
+*tf-destroy-plan*
+
+# Local AWS CLI output - not source code
+acm-validation*.json
+route53-*.json
+
+# OS / editor
+.DS_Store
+# Local plan files
+tfplan

@@ -35,9 +35,9 @@ resource "aws_ecr_repository" "hello_app" {
 }
 
 resource "aws_iam_openid_connect_provider" "github" {
-  url = "https://token.actions.githubusercontent.com"
-  client_id_list = ["sts.amazonaws.com"]
-  thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aeaa"]
+  url             = "https://token.actions.githubusercontent.com"
+  client_id_list  = ["sts.amazonaws.com"]
+  thumbprint_list = ["ab9d0263244dd0326eb67015705a667e79cfe998", "96bcec06264976f37460779acf28c5a7cfe8a3c0", "6938fd4d98bab03faadb97b34396831e3780aeaa"]
 }
 
 resource "aws_iam_role" "github_ecr_push" {
@@ -53,9 +53,7 @@ resource "aws_iam_role" "github_ecr_push" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-        }
-        StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:ProfOAE/day99-project:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:ProfOAE@28925065/day99-project@1470335531:ref:refs/heads/main"
         }
       }
     }]
@@ -70,21 +68,27 @@ resource "aws_iam_role_policy" "github_ecr_push" {
     Statement = [{
       Effect = "Allow"
       Action = [
-        "ecr:GetAuthorizationToken",
-        "ecr:BatchCheckLayerAvailability",
-        "ecr:GetDownloadUrlForLayer",
-        "ecr:BatchGetImage",
-        "ecr:PutImage",
-        "ecr:InitiateLayerUpload",
-        "ecr:UploadLayerPart",
-        "ecr:CompleteLayerUpload"
+        "ecr:GetAuthorizationToken"
       ]
       Resource = "*"
-    },
-    {
-      Effect = "Allow"
-      Action = ["ecr:DescribeRepositories"]
-      Resource = aws_ecr_repository.hello_app.arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:BatchGetImage",
+          "ecr:PutImage",
+          "ecr:InitiateLayerUpload",
+          "ecr:UploadLayerPart",
+          "ecr:CompleteLayerUpload"
+        ]
+        Resource = aws_ecr_repository.hello_app.arn
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["ecr:DescribeRepositories"]
+        Resource = aws_ecr_repository.hello_app.arn
     }]
   })
 }
