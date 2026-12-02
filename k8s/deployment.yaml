@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: hello-app
-        image: 829999272172.dkr.ecr.eu-central-1.amazonaws.com/hello-app:28ff78abf6b39713a8ab4aed32589a884d560159
+        image: 829999272172.dkr.ecr.eu-central-1.amazonaws.com/hello-app:a46c30707cd8e2cd5fca7d96b59a50e1fd09cd02
         ports:
         - containerPort: 80
         readinessProbe:
@@ -25,3 +25,10 @@ spec:
             port: 80
           initialDelaySeconds: 5
           periodSeconds: 5
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "250m"
+            memory: "256Mi"
